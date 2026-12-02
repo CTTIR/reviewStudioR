@@ -33,3 +33,5 @@ Schema-driven forms share the same exported action validation; the browser lane 
 Run R CMD build and R CMD check on the resulting tarball, then install that tarball. For disposable HTTP acceptance, provide REVIEW_TEST_URL and REVIEW_TEST_LEAD, REVIEW_TEST_FIRST, REVIEW_TEST_SECOND, REVIEW_TEST_OUTSIDE. The service must provide named accounts lead, first, second, outside, and its deterministic provider plus worker. Invoke tools/acceptance/kit-contract.R, kit-rsr.R, live.R and shiny.R with Rscript --vanilla. Browser checks additionally need shinytest2, chromote and Chromium. Never direct acceptance scripts at a real review service: they create synthetic projects and events.
 
 Public reusable CI checks offline package behaviour without private credentials. Service integration CI checks out an explicit public package revision and provisions a separate disposable backend.
+
+The initial hosted offline assertion coverage was 24.94%; the public regression floor is 24%. This excludes live service and browser assertions, which run in the separate service integration job. Shared house lint is a blocking gate. Test assertion failures use a dedicated condition class.

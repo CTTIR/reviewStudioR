@@ -9,3 +9,5 @@ permissions:
 jobs:
   coverage:
     uses: CTTIR/.github/.github/workflows/test-coverage.yaml@main
+    with:
+      floor: 24

@@ -9,3 +9,5 @@ permissions:
 jobs:
   lint:
     uses: CTTIR/.github/.github/workflows/lint.yaml@main
+    with:
+      blocking: true

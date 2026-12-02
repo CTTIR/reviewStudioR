@@ -1,13 +1,13 @@
 {
   "package": "reviewStudioR",
   "version": "0.0.0.9000",
-  "verified_utc": "2026-12-02T08:14:33.669142+00:00",
+  "verified_utc": "2026-12-02T08:23:27.144261+00:00",
   "platform": "Linux x86_64",
   "R": "4.6.1",
   "backend": "1.0.1",
   "source_tarball": {
     "file": "reviewStudioR_0.0.0.9000.tar.gz",
-    "sha256": "3ad4f5155f02ab4d1365ec0b14d506276634562481fe6e194c44377a1dc6b529"
+    "sha256": "523a392f28caf8526a3aa4edb0aa555431f7b18bb4c5499e259ddf6cef04d126"
   },
   "results": {
     "R_CMD_check": "OK: 0 errors, 0 warnings, 0 notes",
@@ -31,21 +31,29 @@
     "R/client.R": "b1b5c17cac755e1d1813f853452e957fe92421906137a1d4e4550c9ef828b318",
     "R/shiny-workbench.R": "79bc4c60b53c64a27ffb1323519587f047a339e30871fd47fff7410ce2004a50",
     "R/actions.R": "7f7b07479b46b22cec813c128210a14fe8cc424bb0a186326077db240c15bdbf",
-    "tests/core.R": "86dda077c25a0d28ceebe5dba4f297a3274f7bc397c5e7d70ac6328377dc1f6f",
-    "tests/transport.R": "5445e0178818a546b6ce0072d7a467f6eee1b3cc2d8004d6f8d5e62f90d854a7",
+    "tests/core.R": "80afd1c29d562eaeafe6d579f48135025e84a1c3e9b9e43c34729850c738e538",
+    "tests/transport.R": "e8ab2c0770426cdf3df873f2cb6a2c851a70e74d534cb2ae753c122566e746d6",
     "inst/python/verify_release.py": "9840dc872f42c892ceeb8ab4c03444cba5af92ab8a007f941f51daf3857e834d",
-    "man/reviewStudioR-api.Rd": "d5fe3f596bded183010ac1e0b37cb377338c4816af66af55c5305c4e4afcefa8",
+    "man/reviewStudioR-api.Rd": "8f278b5a11a88b922595680444af548cd221bb7a85fbad32eb4d337d4df8c624",
     "man/figures/logo.png": "968625750aeab1732f282f6af270a13643aef5d83ae3e1808efcc620df02f897",
     "man/figures/logo-dark.svg": "7dfdd9e11a1a649b343dba6d4800ccfd6ed15c50f89c881b8490f31b176867ce",
     "man/figures/logo-dark.png": "8839a580a96bc57065b5f80e27a2e2c6789a6ab5d5fbca3c0d1362c1ab1e111b",
     "man/figures/logo-mono.png": "7758e82a1608857d7f8d5d79a545827685febb64771ee099d0a26f0f4af95e99",
     "man/figures/logo-mono.svg": "5de284de1f74491791a64401f19f06d8ab3ce5238daac8617ea98c56238854a3",
     "man/figures/logo.svg": "95af844390ae85b5f53f452def5ebfea61c38e9f50cea6fbcaf179ed51af1d7f",
-    "vignettes/classical-review.Rmd": "39170a44071b73c31b28c1873353135df1c54e60ae2f4d11813e4731b34b764d",
-    "vignettes/workstation.Rmd": "fd90eb64168e762d600df92db5035674525bab51b09bf4be47fb979bf797bd4e",
-    "vignettes/recursive-review.Rmd": "1b91d5cc99ece2ed1ed26ba094019fe126de211364d60e1133d4a52edb3deaa0",
+    "vignettes/classical-review.Rmd": "7d8b3d82aeb20607ab167d0cefa6455ddb5159024b2ef54bc11814c699575122",
+    "vignettes/workstation.Rmd": "f58875095df2f8eea4d8bcc95086fffc9dfe6d25e51fba7f036e8be72b2cc452",
+    "vignettes/recursive-review.Rmd": "5c2f8005d7ceade1fa5757c049b3859b4cb09ed97e4a523e9ae4326ab24d4f80",
     "DESCRIPTION": "4805fa37a9c2541b1b9019d239571af1d22bcfa39fbb4c983b4d70d69e4e97df",
     "NAMESPACE": "ab800d76b7953b013f9fce2bf0c83eb21fe54d82ffaa0ab13f282f421d7e7ef6",
     "LICENSE": "f65c585663d73b1de58a3b8ed49b0e52597c778c791307cffc45277e0392b72e"
+  },
+  "changes_after_live_verification": "Documentation trailing whitespace only; base test assertions now use an equivalent boolean check with typed failure condition. Executable R/ files unchanged. Updated source archive built, installed and checked successfully.",
+  "hosted_initial": {
+    "commit": "be4796dd88222d99e11b28888049e98cce00cbfb",
+    "documentation": "success",
+    "coverage_percent": 24.94,
+    "house_lint_findings": "21 test-only bare assertions corrected; blocking rerun pending",
+    "matrix": "macOS release, Windows release, Ubuntu release/oldrel-1/oldrel-3 passed; devel pending at this checkpoint"
   }
 }
