@@ -1,0 +1,48 @@
+---
+title: "Recursive citation discovery and its stopping rule"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Recursive citation discovery and its stopping rule}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+The Recursive Saturation Review (RSR) shares the source provenance, two role decisions and study linkage of the classical workflow. The difference is the registered expansion policy. This is a methods proposal and software implementation; it does not establish exhaustive retrieval or empirical superiority.
+
+```{r}
+spec <- reviewStudioR::rs_protocol("Fictional gait training", mode = "rsr",
+  cutoff = "2021-12-31", narrow = "Trials of gait training",
+  broad = "Gait rehabilitation",
+  seed_rule = "Inspect originals, companions and overlapping reviews",
+  synthesis = "Walking speed", sources = "Direct\nForward\nUpdate",
+  reasons = "Secondary review|Wrong design", members = c("first", "second"))
+```
+
+First finish direct searches and screen their reports. Freeze the eligible original-report set for one shared forward sweep. Register that sweep with its exact frozen seeds and record the scheduled update, including genuine zero-result runs. Only then freeze the common baseline. Late direct search changes require a new version.
+
+The backend exposes a source-list queue in rs_payload(snapshot)$state$obligations. Each obligation has a report, list, wave and status. R submits actions; it does not compute which reports are eligible or which wave may proceed.
+
+```{r, eval=FALSE}
+# Opt-in live operations:
+snapshot <- rs_project_state(client, pid)
+rs_projection(snapshot, "obligations")
+rs_inspect(client, pid, task = "R|Included-study list",
+  status = "confirmed_empty", basis = "Inspected the complete original list",
+  revision = rs_metadata(snapshot)$revision)
+```
+
+In the constructed graph, baseline report A1 represents study A. Review R is a citation seed only. R's included-study list leads to companion A2, A2's bibliography leads to original B1, and B1 cites A1. The repeated edge remains in provenance; the cycle does not create another study.
+
+| Synthetic corpus | Eligible studies | Unit and interpretation |
+|---|---:|---|
+| Classical one pass | 1 | Distinct linked study A |
+| Observed recursive graph | 2 | Distinct linked studies A and B |
+| Recursive graph without review-component edges | 1 | Conditional graph ablation retains A |
+
+These are deterministic fixture results checked by the unchanged independent HTTP replay, not clinical sensitivity estimates. Four reports and five source occurrences in the final recursive fixture still represent only two studies.
+
+Every earlier wave must resolve inspections, screening and linkage before later expansion. Lists distinguish pending, inspected, confirmed_empty and irretrievable. A missing list is not an empty list. A resource limit leaves outstanding work and requires truncated closure.
+
+Benchmark payloads distinguish the known-set denominator, held-out denominator, unavailable time and measured zero. First-pass and observed corpus counts are descriptive within the captured graph. Review-edge ablation removes only recorded review-component paths. No unseen universe is inferred.
+
+For an automated example, set review_process = "automated_demonstration". The workbench labels it as a computational demonstration. Separate service accounts and repeated computations do not become independent human appraisal.

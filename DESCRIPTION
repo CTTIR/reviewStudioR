@@ -1,0 +1,23 @@
+Package: reviewStudioR
+Type: Package
+Title: Auditable Classical and Recursive Evidence Review Workflows
+Version: 0.0.0.9000
+Authors@R: person("R.", "Heller", email = "58561665+r-heller@users.noreply.github.com",
+    role = c("aut", "cre", "cph"))
+Description: Provides an authenticated client and an optional native 'Shiny'
+    workbench for the Review Studio service. Classical and recursive citation
+    workflows retain source occurrences, independent role decisions, study
+    linkage, evidence anchors, revision control and verified synthesis records.
+    Plain S3 snapshots preserve the complete role-filtered server response.
+    Research rules and mutable review state remain on the service.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Language: en-GB
+Depends: R (>= 4.1.0)
+Imports: cli, httr2 (>= 1.0.0), jsonlite, openssl, stats, utils, tools
+Suggests: shiny (>= 1.8.0), bslib, knitr, rmarkdown, pkgdown,
+    themakR, shinytest2, chromote
+VignetteBuilder: knitr
+URL: https://github.com/CTTIR/reviewStudioR, https://cttir.github.io/reviewStudioR/
+BugReports: https://github.com/CTTIR/reviewStudioR/issues
+Config/Needs/website: CTTIR/themakR

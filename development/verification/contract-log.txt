@@ -1,0 +1,13 @@
+$revision
+[1] 3
+
+$revision
+[1] 4
+
+$revision
+[1] 5
+
+$revision
+[1] 6
+
+Independent installed-package HTTP contract passed.

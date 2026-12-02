@@ -1,0 +1,11 @@
+^\.github$
+^\.gitignore$
+^\.Rbuildignore$
+^_pkgdown\.yml$
+^docs$
+^tools$
+^development$
+^CONTRACT\.md$
+^SECURITY\.md$
+^CITATION\.cff$
+^LICENSE\.md$

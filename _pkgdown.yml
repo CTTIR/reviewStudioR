@@ -1,0 +1,25 @@
+url: https://cttir.github.io/reviewStudioR/
+template:
+  package: themakR
+  math-rendering: mathml
+  bslib:
+    base_font: system-ui
+    heading_font: system-ui
+    code_font: monospace
+development:
+  mode: auto
+home:
+  title: reviewStudioR
+  description: Auditable classical and recursive evidence review workflows.
+articles:
+- title: Conduct a review
+  navbar: ~
+  contents:
+  - classical-review
+  - recursive-review
+  - workstation
+reference:
+- title: Client, snapshots and review operations
+  contents:
+  - reviewStudioR-api
+llm-docs: false

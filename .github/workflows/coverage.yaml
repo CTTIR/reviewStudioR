@@ -1,0 +1,11 @@
+name: Test coverage
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  coverage:
+    uses: CTTIR/.github/.github/workflows/test-coverage.yaml@main

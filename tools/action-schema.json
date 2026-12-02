@@ -1,0 +1,628 @@
+[
+  {
+    "op": "run",
+    "fun": "rs_register_run",
+    "label": "Register source run",
+    "module": "search",
+    "required": [
+      "id",
+      "source",
+      "platform",
+      "query",
+      "date",
+      "phase"
+    ],
+    "optional": [
+      "seeds",
+      "filters",
+      "archive",
+      "peer_review"
+    ],
+    "choices": {
+      "phase": [
+        "direct",
+        "forward",
+        "update",
+        "other"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "import",
+    "fun": "rs_import_records",
+    "label": "Import source records",
+    "module": "search",
+    "required": [
+      "run",
+      "rows"
+    ],
+    "optional": [],
+    "choices": {},
+    "numeric": [],
+    "logical": [],
+    "lists": [
+      "rows"
+    ]
+  },
+  {
+    "op": "finish_run",
+    "fun": "rs_finish_run",
+    "label": "Finish source run",
+    "module": "search",
+    "required": [
+      "run",
+      "count",
+      "status"
+    ],
+    "optional": [
+      "note"
+    ],
+    "choices": {
+      "status": [
+        "done",
+        "gap"
+      ]
+    },
+    "numeric": [
+      "count"
+    ],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "dedup",
+    "fun": "rs_merge_reports",
+    "label": "Merge duplicate reports",
+    "module": "search",
+    "required": [
+      "from_report",
+      "into_report",
+      "basis"
+    ],
+    "optional": [],
+    "choices": {},
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "split_record",
+    "fun": "rs_split_record",
+    "label": "Split an occurrence",
+    "module": "search",
+    "required": [
+      "report",
+      "record",
+      "new_report",
+      "title",
+      "basis"
+    ],
+    "optional": [
+      "abstract",
+      "doi",
+      "pmid"
+    ],
+    "choices": {},
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "correct_report",
+    "fun": "rs_correct_report",
+    "label": "Correct report metadata",
+    "module": "search",
+    "required": [
+      "report",
+      "title",
+      "basis"
+    ],
+    "optional": [
+      "abstract"
+    ],
+    "choices": {},
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "vote",
+    "fun": "rs_vote",
+    "label": "Submit independent role vote",
+    "module": "screening",
+    "required": [
+      "report",
+      "stage",
+      "original",
+      "seed",
+      "kind",
+      "basis",
+      "location"
+    ],
+    "optional": [
+      "reason",
+      "lists"
+    ],
+    "choices": {
+      "stage": [
+        "abstract",
+        "full"
+      ],
+      "original": [
+        "yes",
+        "no",
+        "unclear"
+      ],
+      "seed": [
+        "yes",
+        "no",
+        "unclear"
+      ],
+      "kind": [
+        "primary",
+        "companion",
+        "review",
+        "mixed",
+        "protocol",
+        "registry",
+        "other"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "adjudicate",
+    "fun": "rs_adjudicate",
+    "label": "Adjudicate two votes",
+    "module": "screening",
+    "required": [
+      "report",
+      "stage",
+      "original",
+      "seed",
+      "kind",
+      "basis",
+      "location"
+    ],
+    "optional": [
+      "reason",
+      "lists"
+    ],
+    "choices": {
+      "stage": [
+        "abstract",
+        "full"
+      ],
+      "original": [
+        "yes",
+        "no",
+        "unclear"
+      ],
+      "seed": [
+        "yes",
+        "no",
+        "unclear"
+      ],
+      "kind": [
+        "primary",
+        "companion",
+        "review",
+        "mixed",
+        "protocol",
+        "registry",
+        "other"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "retrieve",
+    "fun": "rs_retrieve",
+    "label": "Record retrieval",
+    "module": "screening",
+    "required": [
+      "report",
+      "status",
+      "basis"
+    ],
+    "optional": [],
+    "choices": {
+      "status": [
+        "retrieved",
+        "awaiting",
+        "unavailable"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "gap",
+    "fun": "rs_record_gap",
+    "label": "Document exhausted retrieval",
+    "module": "screening",
+    "required": [
+      "report",
+      "basis"
+    ],
+    "optional": [],
+    "choices": {},
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "link",
+    "fun": "rs_link",
+    "label": "Propose study linkage",
+    "module": "discovery",
+    "required": [
+      "report",
+      "study",
+      "component",
+      "basis"
+    ],
+    "optional": [],
+    "choices": {},
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "resolve_link",
+    "fun": "rs_resolve_link",
+    "label": "Resolve proposed linkage",
+    "module": "discovery",
+    "required": [
+      "report",
+      "study",
+      "component",
+      "basis",
+      "status"
+    ],
+    "optional": [],
+    "choices": {
+      "status": [
+        "confirmed",
+        "rejected",
+        "gap"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "freeze_forward",
+    "fun": "rs_freeze_forward",
+    "label": "Freeze forward seeds",
+    "module": "discovery",
+    "required": [],
+    "optional": [],
+    "choices": {},
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "baseline",
+    "fun": "rs_freeze_baseline",
+    "label": "Freeze common baseline",
+    "module": "discovery",
+    "required": [],
+    "optional": [],
+    "choices": {},
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "edge",
+    "fun": "rs_add_edge",
+    "label": "Add citation edge",
+    "module": "discovery",
+    "required": [
+      "task",
+      "title",
+      "component",
+      "relation",
+      "location",
+      "date"
+    ],
+    "optional": [
+      "report",
+      "doi",
+      "pmid",
+      "abstract"
+    ],
+    "choices": {
+      "component": [
+        "original",
+        "review",
+        "shared"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "inspect",
+    "fun": "rs_inspect",
+    "label": "Complete source list",
+    "module": "discovery",
+    "required": [
+      "task",
+      "status",
+      "basis"
+    ],
+    "optional": [
+      "count"
+    ],
+    "choices": {
+      "status": [
+        "inspected",
+        "confirmed_empty",
+        "irretrievable"
+      ]
+    },
+    "numeric": [
+      "count"
+    ],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "rights",
+    "fun": "rs_set_rights",
+    "label": "Set report processing rights",
+    "module": "evidence",
+    "required": [
+      "report",
+      "allow",
+      "basis"
+    ],
+    "optional": [],
+    "choices": {},
+    "numeric": [],
+    "logical": [
+      "allow"
+    ],
+    "lists": []
+  },
+  {
+    "op": "clock",
+    "fun": "rs_clock",
+    "label": "Record active work",
+    "module": "reporting",
+    "required": [
+      "action"
+    ],
+    "optional": [
+      "segment",
+      "stage"
+    ],
+    "choices": {
+      "action": [
+        "start",
+        "pause"
+      ],
+      "segment": [
+        "common",
+        "one_pass",
+        "incremental"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "lock",
+    "fun": "rs_close",
+    "label": "Close discovery corpus",
+    "module": "reporting",
+    "required": [
+      "status",
+      "basis"
+    ],
+    "optional": [],
+    "choices": {
+      "status": [
+        "complete",
+        "with_documented_gaps",
+        "truncated"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "field",
+    "fun": "rs_define_field",
+    "label": "Define extraction field",
+    "module": "synthesis",
+    "required": [
+      "id",
+      "label",
+      "instruction",
+      "type"
+    ],
+    "optional": [],
+    "choices": {
+      "type": [
+        "text",
+        "number",
+        "integer",
+        "boolean"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "result",
+    "fun": "rs_save_result",
+    "label": "Save extraction draft",
+    "module": "synthesis",
+    "required": [
+      "study",
+      "report",
+      "component",
+      "comparison",
+      "outcome",
+      "visit",
+      "population",
+      "field",
+      "measurement",
+      "basis"
+    ],
+    "optional": [
+      "arm",
+      "value",
+      "units",
+      "uncertainty",
+      "anchors",
+      "manual_location",
+      "manual_excerpt",
+      "suggestion",
+      "supersedes"
+    ],
+    "choices": {
+      "measurement": [
+        "reported",
+        "measured_unavailable",
+        "unmeasured",
+        "unknown"
+      ],
+      "arm": [
+        "overall",
+        "one_pass",
+        "recursive"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": [
+      "anchors"
+    ]
+  },
+  {
+    "op": "verify",
+    "fun": "rs_verify_result",
+    "label": "Verify extraction draft",
+    "module": "synthesis",
+    "required": [
+      "id",
+      "verdict",
+      "basis"
+    ],
+    "optional": [],
+    "choices": {
+      "verdict": [
+        "accept",
+        "reject"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "assessment",
+    "fun": "rs_save_assessment",
+    "label": "Save assessment draft",
+    "module": "synthesis",
+    "required": [
+      "outcome",
+      "basis",
+      "scope",
+      "tool",
+      "version",
+      "domain",
+      "judgement",
+      "location",
+      "comparison",
+      "result"
+    ],
+    "optional": [
+      "study",
+      "supersedes"
+    ],
+    "choices": {
+      "scope": [
+        "risk_of_bias",
+        "certainty",
+        "narrative"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "verify_assessment",
+    "fun": "rs_verify_assessment",
+    "label": "Verify assessment draft",
+    "module": "synthesis",
+    "required": [
+      "id",
+      "verdict",
+      "basis"
+    ],
+    "optional": [],
+    "choices": {
+      "verdict": [
+        "accept",
+        "reject"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  },
+  {
+    "op": "membership",
+    "fun": "rs_set_membership",
+    "label": "Adjudicate reference membership",
+    "module": "reporting",
+    "required": [
+      "study",
+      "eligible",
+      "independent",
+      "heldout",
+      "basis"
+    ],
+    "optional": [],
+    "choices": {
+      "eligible": [
+        "yes",
+        "no",
+        "unclear"
+      ],
+      "independent": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "heldout": [
+        "yes",
+        "no",
+        "unknown"
+      ]
+    },
+    "numeric": [],
+    "logical": [],
+    "lists": []
+  }
+]

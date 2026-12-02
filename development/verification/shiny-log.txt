@@ -1,0 +1,1 @@
+Installed Shiny browser verification passed: two isolated users, masked first vote, independent second vote, stale-revision refusal and recovery, RSR obligation inspection and disconnect cleanup.
