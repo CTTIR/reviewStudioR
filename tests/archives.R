@@ -1,3 +1,15 @@
+assert_contract <- function(...) {
+  expressions <- as.list(substitute(list(...)))[-1L]
+  for (expression in expressions) {
+    value <- eval(expression, envir = parent.frame())
+    if (!is.logical(value) || anyNA(value) || !all(value)) {
+      cli::cli_abort("Contract assertion failed: {deparse1(expression)}",
+                     class = "rs_test_assertion")
+    }
+  }
+  invisible(NULL)
+}
+
 library(reviewStudioR)
 
 local({
@@ -26,17 +38,17 @@ local({
     }
     files <- c("manifest.json",if (members) c("corpus.json","audit.jsonl"))
     status <- utils::zip("fixture.zip",files,flags="-q")
-    stopifnot(status==0)
+    assert_contract(status==0)
   }
   invalid <- function() {
     error <- tryCatch({rs_verify_release("fixture.zip");NULL},error=identity)
-    stopifnot(inherits(error,"rs_integrity_error"))
+    assert_contract(inherits(error,"rs_integrity_error"))
   }
   make_zip(json(manifest))
   result <- rs_verify_release("fixture.zip")
-  stopifnot(isTRUE(result$manifest),identical(result$event_chain,FALSE),result$revision==1)
+  assert_contract(isTRUE(result$manifest),identical(result$event_chain,FALSE),result$revision==1)
   python <- Sys.which("python3")
-  if (nzchar(python)) stopifnot(isTRUE(rs_verify_release("fixture.zip",TRUE,python)$event_chain))
+  if (nzchar(python)) assert_contract(isTRUE(rs_verify_release("fixture.zip",TRUE,python)$event_chain))
   make_zip("{\"files\":{}}",FALSE);invalid()
   make_zip("7",FALSE);invalid()
   duplicate <- sub('"files":{', paste0('"files":{"audit.jsonl":"',hash(audit),'",'),
