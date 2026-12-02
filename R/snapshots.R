@@ -5,21 +5,22 @@
 .rs_frame <- function(rows, columns) {
   out <- as.data.frame(columns, stringsAsFactors = FALSE)
   if (!length(rows)) return(out)
-  if (!is.list(rows)) .rs_abort("The server returned a malformed row collection.", "rs_response_error")
-  for (row in rows) {
-    if (!is.list(row)) .rs_abort("The server returned a malformed row.", "rs_response_error")
-    item <- lapply(names(columns), function(key) {
+  if (!is.list(rows) || !all(vapply(rows, is.list, logical(1))))
+    .rs_abort("The server returned a malformed row collection.", "rs_response_error")
+  out <- lapply(names(columns), function(key) {
+    expected <- typeof(columns[[key]])
+    missing <- switch(expected, character = NA_character_, logical = NA, double = NA_real_)
+    vapply(rows, function(row) {
       value <- row[[key]]
-      expected <- typeof(columns[[key]])
-      if (is.null(value)) return(switch(expected, character = NA_character_, logical = NA, double = NA_real_))
+      if (is.null(value)) return(missing)
       if (length(value) != 1L || (expected == "double" && !is.numeric(value)) ||
           (expected == "character" && !is.character(value)) || (expected == "logical" && !is.logical(value)))
         .rs_abort("A server projection has an unexpected column type.", "rs_response_error")
       value
-    })
-    names(item) <- names(columns)
-    out <- rbind(out, as.data.frame(item, stringsAsFactors = FALSE))
-  }
+    }, missing, USE.NAMES = FALSE)
+  })
+  names(out) <- names(columns)
+  out <- as.data.frame(out, stringsAsFactors = FALSE)
   rownames(out) <- NULL
   out
 }

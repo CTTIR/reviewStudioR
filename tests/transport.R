@@ -52,7 +52,7 @@ mock(function(req) {
 assert_contract(attempts == 1L)
 target <- tempfile(fileext = ".pdf")
 mock(function(req) response(body = "not a PDF", type = "application/pdf"),
-     invalid(rs_download_original(client, "0000000000000000", "opaque id:+&", target), "rs_file_error"))
+     invalid(rs_download_original(client, "0000000000000000", "opaque id:+&", target), "rs_response_error"))
 assert_contract(!file.exists(target), !length(list.files(dirname(target), pattern = "^\\.review-download-", all.files = TRUE)))
 rs_disconnect(client)
 cat("Transport authentication, error classes, bounded retries, write keys, JSON objects and download cleanup passed.\n")

@@ -48,7 +48,8 @@ rs_file_index <- function(client, pid, asset) {
   con <- file(stage, "rb"); hash <- unclass(as.character(openssl::sha256(con))); close(con)
   if (!is.null(sha256) && !identical(tolower(.rs_text(sha256, "sha256")), hash))
     .rs_abort("Downloaded bytes do not match the expected SHA-256.", "rs_integrity_error")
-  if (!file.rename(stage, path)) .rs_abort("Could not atomically install the completed download.", "rs_file_error")
+  installed <- if (overwrite) file.rename(stage, path) else suppressWarnings(file.link(stage, path))
+  if (!installed) .rs_abort("Could not atomically install the completed download without violating the overwrite policy.", "rs_file_error")
   structure(c(list(path = normalizePath(path), sha256 = hash), meta), class = "rs_download")
 }
 rs_download_page <- function(client, pid, asset, page, path, overwrite = FALSE) {
@@ -108,11 +109,15 @@ rs_wait_job <- function(client, pid, job, timeout = 120, interval = 0.5) {
 }
 rs_verify_release <- function(path, event_chain = FALSE, python = Sys.which("python3")) {
   .rs_text(path, "path")
+  if (!is.logical(event_chain) || length(event_chain) != 1L || is.na(event_chain))
+    .rs_abort("event_chain must be TRUE or FALSE.")
+  if (!file.exists(path) || dir.exists(path) || is.na(file.info(path)$size) || file.info(path)$size > 512 * 1024^2)
+    .rs_abort("Archive is unavailable or exceeds the 512 MiB limit.", "rs_integrity_error")
   entries <- tryCatch(utils::unzip(path, list = TRUE), error = function(e) NULL)
   if (is.null(entries) || !nrow(entries)) .rs_abort("Not a readable review ZIP.", "rs_integrity_error")
   names <- entries$Name
-  bad <- grepl("(^/|^[A-Za-z]:|\\\\|(^|/)\\.\\.(/|$))", names) | !nzchar(names)
-  if (any(bad) || anyDuplicated(names) || sum(entries$Length) > 512 * 1024^2)
+  bad <- grepl("(^/|:|\\\\|(^|/)\\.\\.(/|$))", names) | !nzchar(names)
+  if (nrow(entries) > 1000L || any(bad) || anyDuplicated(names) || sum(entries$Length) > 512 * 1024^2)
     .rs_abort("Unsafe, duplicated or oversized archive members.", "rs_integrity_error")
   read_member <- function(name) {
     con <- unz(path, name, "rb"); on.exit(close(con))
@@ -121,8 +126,17 @@ rs_verify_release <- function(path, event_chain = FALSE, python = Sys.which("pyt
   if (!"manifest.json" %in% names) .rs_abort("Missing release manifest.", "rs_integrity_error")
   manifest <- tryCatch(jsonlite::fromJSON(rawToChar(read_member("manifest.json")), simplifyVector = FALSE),
                        error = function(e) NULL)
-  if (!is.list(manifest$files) || !setequal(names, c(names(manifest$files), "manifest.json")))
+  if (!is.list(manifest) || anyDuplicated(names(manifest)) || !is.list(manifest$files) || is.null(names(manifest$files)) ||
+      anyDuplicated(names(manifest$files)) || !all(c("audit.jsonl", "corpus.json") %in% names(manifest$files)) ||
+      !setequal(names, c(names(manifest$files), "manifest.json")))
     .rs_abort("Release members and manifest disagree.", "rs_integrity_error")
+  if (!is.numeric(manifest$revision) || length(manifest$revision) != 1L ||
+      !is.finite(manifest$revision) || manifest$revision < 1 || manifest$revision != floor(manifest$revision) ||
+      !is.character(manifest$event_head) || length(manifest$event_head) != 1L ||
+      !grepl("^[a-f0-9]{64}$", manifest$event_head) ||
+      !all(vapply(manifest$files, function(x) is.character(x) && length(x) == 1L &&
+        !is.na(x) && grepl("^[a-f0-9]{64}$", x), logical(1))))
+    .rs_abort("Malformed release manifest metadata.", "rs_integrity_error")
   for (name in names(manifest$files)) if (!identical(unclass(as.character(openssl::sha256(read_member(name)))), manifest$files[[name]]))
     .rs_abort("Release member digest mismatch.", "rs_integrity_error")
   if (event_chain) {

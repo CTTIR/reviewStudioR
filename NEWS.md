@@ -1,3 +1,11 @@
+# reviewStudioR 0.0.0.9001
+
+* Enforced response limits during streaming, including chunked and compressed responses.
+* Preserved files created concurrently when downloads use overwrite = FALSE.
+* Rejected ambiguous or incomplete release manifests and bounded archive size/member counts.
+* Constructed large typed report projections without repeated data-frame growth.
+* Required httr2 1.2.0 for its streaming connection API.
+
 # reviewStudioR 0.0.0.9000
 
 * Added authenticated, revision-aware access to all public Review Studio routes.

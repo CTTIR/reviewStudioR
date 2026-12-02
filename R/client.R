@@ -100,6 +100,33 @@ print.rs_client <- function(x, ...) {
 }
 .rs_path <- function(pid, suffix = "") paste0("/api/p/", .rs_pid(pid), suffix)
 
+.rs_perform_bounded <- function(req, destination = NULL) {
+  limit <- if (is.null(destination)) 64 * 1024^2 else 512 * 1024^2
+  resp <- httr2::req_perform_connection(req)
+  on.exit(close(resp), add = TRUE)
+  # Error bodies are deliberately not exposed or buffered by this client.
+  if (httr2::resp_status(resp) >= 300L) return(list(response = resp, raw = raw()))
+  length_header <- httr2::resp_header(resp, "content-length")
+  declared <- suppressWarnings(as.numeric(length_header %||% NA_character_))
+  if (!is.na(declared) && declared > limit)
+    .rs_abort("Response exceeds the client byte limit.", "rs_response_too_large")
+  sink <- if (is.null(destination)) rawConnection(raw(), "wb") else file(destination, "wb")
+  on.exit(close(sink), add = TRUE)
+  total <- 0
+  consume <- function(chunk) {
+    total <<- total + length(chunk)
+    if (total > limit) .rs_abort("Response exceeds the client byte limit.", "rs_response_too_large")
+    writeBin(chunk, sink)
+  }
+  if (is.raw(resp$body)) {
+    # httr2 mocked responses already contain their body in memory.
+    consume(resp$body)
+  } else {
+    while (!httr2::resp_stream_is_complete(resp)) consume(httr2::resp_stream_raw(resp, kb = 64))
+  }
+  list(response = resp, raw = if (is.null(destination)) rawConnectionValue(sink) else NULL)
+}
+
 .rs_transport <- function(client, path, method = "GET", body = NULL, query = list(),
                           upload = NULL, content_type = "application/json", public = FALSE,
                           destination = NULL, expected = "application/json", request_id = NULL) {
@@ -108,7 +135,7 @@ print.rs_client <- function(x, ...) {
   req <- httr2::req_options(req, followlocation = FALSE, unrestricted_auth = FALSE,
                             connecttimeout = min(10, client$timeout))
   req <- httr2::req_timeout(req, client$timeout)
-  req <- httr2::req_headers(req, Accept = expected, `User-Agent` = "reviewStudioR/0.0.0.9000")
+  req <- httr2::req_headers(req, Accept = expected, `User-Agent` = "reviewStudioR/0.0.0.9001")
   if (!public) req <- httr2::req_auth_bearer_token(req, entry$token)
   if (length(query)) req <- do.call(httr2::req_url_query, c(list(req), query))
   if (method == "POST") {
@@ -122,11 +149,15 @@ print.rs_client <- function(x, ...) {
   resp <- NULL
   for (attempt in seq_len(attempts)) {
     failure <- NULL
-    resp <- tryCatch(httr2::req_perform(req, path = destination), error = function(e) {
+    received <- tryCatch(.rs_perform_bounded(req, destination), error = function(e) {
+      if (inherits(e, "rs_response_too_large"))
+        .rs_abort("Response exceeds the client byte limit.", "rs_response_too_large",
+                  request_id = request_id, uncertain = method == "POST")
       failure <<- if (inherits(e, "httr2_timeout") || grepl("timed out|Timeout", conditionMessage(e)))
         "rs_timeout" else "rs_connection_error"
       NULL
     })
+    resp <- if (is.null(received)) NULL else received$response
     if (!is.null(resp) && !httr2::resp_status(resp) %in% c(502L, 503L, 504L)) break
     if (attempt < attempts) Sys.sleep(0.1)
   }
@@ -154,7 +185,7 @@ print.rs_client <- function(x, ...) {
   type <- tolower(sub(";.*$", "", httr2::resp_header(resp, "content-type") %||% ""))
   if (!type %in% expected) .rs_abort("Unexpected response content type.", "rs_content_type_error", status, request_id, method == "POST")
   if (!is.null(destination)) return(list(content_type = type, bytes = file.info(destination)$size))
-  raw <- httr2::resp_body_raw(resp)
+  raw <- received$raw
   if (length(raw) > 64 * 1024^2) .rs_abort("JSON response exceeds the 64 MiB client limit.", "rs_response_too_large")
   result <- tryCatch(jsonlite::fromJSON(rawToChar(raw), simplifyVector = FALSE), error = function(e) NULL)
   if (is.null(result) || !is.list(result) || is.null(names(result)))

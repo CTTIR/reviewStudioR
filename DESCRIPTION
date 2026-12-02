@@ -1,7 +1,7 @@
 Package: reviewStudioR
 Type: Package
 Title: Auditable Classical and Recursive Evidence Review Workflows
-Version: 0.0.0.9000
+Version: 0.0.0.9001
 Authors@R: person("R.", "Heller", email = "58561665+r-heller@users.noreply.github.com",
     role = c("aut", "cre", "cph"))
 Description: Provides an authenticated client and an optional native 'Shiny'
@@ -14,7 +14,7 @@ License: MIT + file LICENSE
 Encoding: UTF-8
 Language: en-GB
 Depends: R (>= 4.1.0)
-Imports: cli, httr2 (>= 1.0.0), jsonlite, openssl, stats, utils, tools
+Imports: cli, httr2 (>= 1.2.0), jsonlite, openssl, stats, utils, tools
 Suggests: shiny (>= 1.8.0), bslib, knitr, rmarkdown, pkgdown,
     themakR, shinytest2, chromote
 VignetteBuilder: knitr
